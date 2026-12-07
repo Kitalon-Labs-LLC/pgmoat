@@ -1,0 +1,39 @@
+version: 2
+updates:
+  # One PR a month for all npm minor and patch updates.
+  # Major versions are left out because they can break the API; upgrade those by hand.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
+    groups:
+      npm-updates:
+        applies-to: version-updates
+        patterns: ['*']
+      npm-security:
+        applies-to: security-updates
+        patterns: ['*']
+
+  # One PR a month for all GitHub Actions updates.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 2
+    groups:
+      actions:
+        patterns: ['*']
+
+  - package-ecosystem: docker
+    directory: /distribution/docker
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 2
+    ignore:
+      # Node majors need Dockerfile changes (Node 25+ images drop corepack); upgrade by hand
+      - dependency-name: node
+        update-types: ['version-update:semver-major']
